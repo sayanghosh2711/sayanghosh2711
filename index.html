@@ -52,7 +52,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 /* hero */
 .hero{padding:72px 0 96px}
 .hero .shell{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,7fr);gap:56px;align-items:start}
-.who{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin-bottom:30px}
+.who{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin-bottom:18px}
 .who img{width:76px;height:76px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 4px var(--paper),0 0 0 5px var(--rule)}
 .avail{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;color:var(--soft);border:1px solid var(--rule);border-radius:999px;padding:6px 14px 6px 12px}
 .avail i{width:8px;height:8px;border-radius:50%;background:var(--fix);box-shadow:0 0 0 3px color-mix(in srgb,var(--fix) 25%,transparent)}
@@ -60,8 +60,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .role b{color:var(--ink);font-weight:600}
 h1{white-space:nowrap;font:600 clamp(2.9rem,5.6vw,4.9rem)/.95 var(--display);letter-spacing:-.045em;margin:0 0 14px}
 .hero p.intro{font:500 clamp(1.2rem,1.8vw,1.45rem)/1.45 var(--display);letter-spacing:-.012em;color:var(--ink);max-width:30ch;margin:0 0 26px;text-wrap:pretty}
-.creds{display:flex;flex-wrap:wrap;gap:0;margin:0 0 34px;padding:0;list-style:none;font-size:.92rem;color:var(--soft)}
-.creds li{padding:0 16px;border-left:1px solid var(--rule)}
+.creds{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;margin:0 0 34px;padding:0;list-style:none;font-size:.92rem;color:var(--soft)}
+.creds li{padding:0 18px;border-left:1px solid var(--rule);line-height:1.4}
 .creds li:first-child{padding-left:0;border-left:0}
 .creds b{display:block;color:var(--ink);font:600 1.15rem/1.3 var(--display);letter-spacing:-.01em}
 .actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
@@ -75,7 +75,8 @@ h1{white-space:nowrap;font:600 clamp(2.9rem,5.6vw,4.9rem)/.95 var(--display);let
 .scan{margin-top:52px;background:var(--panel);color:var(--panel-ink);border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(19,32,58,.55)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .scan{box-shadow:0 0 0 1px var(--rule)}}
 .tabs{display:flex;gap:4px;padding:10px 10px 0;background:var(--panel-2);overflow-x:auto}
-.tabs button{all:unset;cursor:pointer;padding:10px 16px;border-radius:10px 10px 0 0;font:500 .86rem/1 var(--text);color:var(--panel-dim);white-space:nowrap}
+.tabs button{all:unset;cursor:pointer;padding:10px 16px;border-radius:10px 10px 0 0;font:500 .86rem/1 var(--text);color:#B3BED2;white-space:nowrap}
+.tabs button:hover{color:var(--panel-ink)}
 .tabs button[aria-selected="true"]{background:var(--panel);color:var(--panel-ink)}
 .tabs button:focus-visible{outline:2px solid var(--mark);outline-offset:-2px}
 .status{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:16px 20px 6px;font-size:.82rem}
@@ -144,7 +145,7 @@ h2{font:600 clamp(1.7rem,2.6vw,2.2rem)/1.1 var(--display);letter-spacing:-.03em;
 .edu li:first-child{padding-top:0}
 .edu b{font-weight:600}
 .edu span{color:var(--soft)}
-.edu em{font-style:normal;color:var(--faint);font-size:.92rem;white-space:nowrap}
+.edu .yr{color:var(--faint);font-size:.92rem;white-space:nowrap}
 
 .contact{padding:110px 0 70px;border-top:1px solid var(--rule)}
 .contact p{color:var(--soft);margin:0 0 18px;font-size:1.1rem}
@@ -156,6 +157,10 @@ h2{font:600 clamp(1.7rem,2.6vw,2.2rem)/1.1 var(--display);letter-spacing:-.03em;
 .links a:hover{color:var(--ink);text-decoration:underline}
 footer{padding:28px 0 40px;color:var(--faint);font-size:.88rem}
 
+@media (max-width:1180px){
+  .creds li{padding:0 12px}
+  .creds{font-size:.86rem}
+}
 @media (max-width:980px){
   .scan{margin-top:0}
   .hero .shell,.sec .shell{grid-template-columns:1fr;gap:36px}
@@ -165,7 +170,7 @@ footer{padding:28px 0 40px;color:var(--faint);font-size:.88rem}
 }
 @media (max-width:640px){
   h1{white-space:normal}
-  .creds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));font-size:.82rem}
+  .creds{font-size:.82rem}
   .creds li{padding:0 10px}
   .creds b{font-size:1rem}
   .shell{padding:0 20px}
@@ -209,9 +214,9 @@ footer{padding:28px 0 40px;color:var(--faint);font-size:.88rem}
         <p class="role"><b>Application Security Engineer</b> at Checkmarx</p>
         <p class="intro">I help engineering teams ship secure code. I find the vulnerabilities, prove the real risk, and guide the fix.</p>
         <ul class="creds">
-          <li><b>3.5+ years</b>software and security</li>
-          <li><b>2.5+ years</b>at Checkmarx</li>
-          <li><b>Amdocs</b>former developer</li>
+          <li><b>3.5+ years</b> <span>of experience</span></li>
+          <li><b>2.5+ years</b> <span>at Checkmarx</span></li>
+          <li><b>Developer</b> <span>formerly at Amdocs</span></li>
         </ul>
         <div class="actions">
           <a class="btn solid" href="#work">See my experience</a>
@@ -272,12 +277,11 @@ footer{padding:28px 0 40px;color:var(--faint);font-size:.88rem}
             <h3>Application Security Engineer</h3>
             <p class="org">Checkmarx, Pune</p>
             <ul>
-              <li>Lead end-to-end application security assessments for enterprise clients across diverse codebases and languages using CxOne and CxSAST.</li>
-              <li>Write custom CxQL queries, presets and scan configurations that cut false positives and developer triage effort.</li>
-              <li>Triage and validate SAST and SCA findings, with code-level remediation guidance that speeds up closure of high and critical issues.</li>
-              <li>Build proof-of-concept exploits for high-impact vulnerabilities to win stakeholder buy-in for priority fixes.</li>
-              <li>Run secure code reviews, threat modeling and design reviews to remove attack vectors before implementation.</li>
-              <li>Introduced risk-based prioritization and structured triage for faster remediation.</li>
+              <li>Lead end-to-end security assessments of enterprise client applications with CxOne and CxSAST, across many languages and codebases.</li>
+              <li>Write custom CxQL queries, presets and scan configurations that cut false positives and the time developers spend on triage.</li>
+              <li>Validate SAST and SCA findings and give developers code-level fixes, using a risk-based prioritization model I introduced so high and critical issues close first.</li>
+              <li>Build proof-of-concept exploits for high-impact vulnerabilities, turning scanner results into fixes stakeholders prioritize.</li>
+              <li>Run secure code reviews, threat modeling and design reviews to remove attack vectors before code is written.</li>
               <li>Train developers on secure coding and the OWASP Top 10, and mentor junior security engineers.</li>
               <li>Automate client-specific scanning, reporting and tracking with Python.</li>
             </ul>
@@ -307,6 +311,7 @@ footer{padding:28px 0 40px;color:var(--faint);font-size:.88rem}
         <div><dt>Standards and process</dt><dd>OWASP Top 10, CWE, risk-based prioritization, Secure SDLC, developer security training</dd></div>
         <div><dt>DevSecOps and CI/CD</dt><dd>Jenkins, Git, Docker, Kubernetes, Linux, security integration in CI/CD pipelines</dd></div>
         <div><dt>Languages and frameworks</dt><dd>Python, Java, SQL, Bash, Flask, Spring Boot, JavaScript, React, PostgreSQL, Kibana</dd></div>
+        <div><dt>Spoken languages</dt><dd>English and Hindi (fluent), Bengali (native)</dd></div>
       </dl>
     </div>
   </section>
@@ -316,10 +321,9 @@ footer{padding:28px 0 40px;color:var(--faint);font-size:.88rem}
       <h2>Education</h2>
       <div>
         <ul class="edu">
-          <li><div><b>B.Tech, Computer Science and Engineering</b><br><span>Techno India University, Kolkata. CGPA 8.4</span></div><em>2018–2022</em></li>
-          <li><div><b>Full Stack Java Development Program</b><br><span>Tata Strive. Java, JavaScript, React, Spring Boot</span></div><em>2023–2024</em></li>
+          <li><div><b>B.Tech, Computer Science and Engineering</b><br><span>Techno India University, Kolkata. CGPA 8.4</span></div> <span class="yr">2018 to 2022</span></li>
+          <li><div><b>Full Stack Java Development Program</b><br><span>Tata Strive. Java, JavaScript, React, Spring Boot</span></div> <span class="yr">2023 to 2024</span></li>
         </ul>
-        <p style="color:var(--soft);margin:22px 0 0">Speaks English and Hindi fluently, and Bengali natively.</p>
       </div>
     </div>
   </section>
