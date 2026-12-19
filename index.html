@@ -113,8 +113,36 @@ mark{background:var(--mark);color:var(--mark-ink);border-radius:3px;padding:0 2p
 .legend{padding:0 20px 18px;font-size:.78rem;color:var(--panel-dim);display:flex;align-items:center;gap:8px}
 .legend i{display:inline-block;width:22px;height:10px;background:var(--mark);border-radius:2px}
 
+
+/* projects */
+.feature{border-top:2px solid var(--ink);padding-top:22px}
+.label{display:inline-block;font-size:.85rem;font-weight:600;color:var(--fix);margin-bottom:10px}
+.proj-title{font:600 clamp(1.5rem,2.4vw,1.9rem)/1.15 var(--display);letter-spacing:-.025em;margin:0 0 6px}
+.proj-title a{text-decoration:none}
+.proj-title a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.proj-title .arr{display:inline-block;font-weight:500;color:var(--faint);margin-left:6px;transition:transform .2s}
+.proj-title a:hover .arr{transform:translate(2px,-2px);color:var(--ink)}
+.feature .sum{font-size:1.08rem;color:var(--soft);margin:0 0 22px;max-width:60ch}
+.cli{background:var(--panel);color:var(--panel-ink);border-radius:12px;padding:16px 20px;font:400 .86rem/1.8 var(--mono);overflow-x:auto;margin:0 0 26px;white-space:pre}
+.cli .p{color:#7FE6B8;user-select:none}
+.cli .f{color:var(--mark)}
+.cli .cm{color:var(--panel-dim)}
+.points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 34px;margin:0 0 22px;padding:0;list-style:none}
+.points li{padding-left:22px;position:relative;font-size:.98rem}
+.points li::before{content:"";position:absolute;left:0;top:.72em;width:10px;height:2px;background:var(--faint)}
+.points b{font-weight:600}
+.tech{color:var(--faint);font-size:.92rem;margin:0}
+.minor{margin:48px 0 0;padding:0;list-style:none}
+.minor li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;padding:24px 0;border-top:1px solid var(--rule)}
+.minor h3{font:600 1.2rem/1.25 var(--display);letter-spacing:-.015em;margin:0 0 6px}
+.minor h3 a{text-decoration:none}
+.minor h3 a:hover{text-decoration:underline;text-underline-offset:3px}
+.minor p{margin:0;color:var(--soft);max-width:62ch}
+.minor .tag{font-size:.85rem;color:var(--faint);white-space:nowrap;padding-top:4px}
+
 /* sections */
 .sec{border-top:1px solid var(--rule);padding:88px 0}
+.sec .shell>*{min-width:0}
 .sec .shell{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px}
 h2{font:600 clamp(1.7rem,2.6vw,2.2rem)/1.1 var(--display);letter-spacing:-.03em;margin:0;position:sticky;top:110px;align-self:start}
 .prose p{margin:0 0 18px;max-width:60ch}
@@ -175,7 +203,9 @@ footer{padding:28px 0 40px;color:var(--faint);font-size:.88rem}
   .creds b{font-size:1rem}
   .shell{padding:0 20px}
   .top nav{gap:18px}
-  .top nav a:nth-child(3){display:none}
+  .top nav a:nth-child(1),.top nav a:nth-child(4){display:none}
+  .points{grid-template-columns:1fr}
+  .minor li{grid-template-columns:1fr}
   .job{grid-template-columns:1fr;gap:8px}
   .stack{grid-template-columns:1fr}
   .edu li{grid-template-columns:1fr}
@@ -195,6 +225,7 @@ footer{padding:28px 0 40px;color:var(--faint);font-size:.88rem}
     <a class="mark" href="#">Sayan Ghosh</a>
     <nav aria-label="Sections">
       <a href="#about">About</a>
+      <a href="#projects">Projects</a>
       <a href="#work">Experience</a>
       <a href="#stack">Skills</a>
       <a href="#contact">Contact</a>
@@ -219,7 +250,8 @@ footer{padding:28px 0 40px;color:var(--faint);font-size:.88rem}
           <li><b>Developer</b> <span>formerly at Amdocs</span></li>
         </ul>
         <div class="actions">
-          <a class="btn solid" href="#work">See my experience</a>
+          <a class="btn solid" href="#projects">See my work</a>
+          <a class="btn line" href="Sayan_Ghosh_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
           <a class="btn line" href="https://www.linkedin.com/in/sayan-ghosh-95520816a/" target="_blank" rel="noopener">LinkedIn</a>
         </div>
       </div>
@@ -263,6 +295,49 @@ footer{padding:28px 0 40px;color:var(--faint);font-size:.88rem}
             <p>Code-level remediation guidance, risk-based prioritization, and secure coding training on the OWASP Top 10.</p>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="projects">
+    <div class="shell">
+      <h2>Projects</h2>
+      <div>
+        <article class="feature">
+          <span class="label">Featured project</span>
+          <h3 class="proj-title"><a href="https://github.com/sayanghosh2711/Vulnerability-scanner" target="_blank" rel="noopener">Taint-based SAST scanner<span class="arr" aria-hidden="true">↗</span></a></h3>
+          <p class="sum">A static analysis tool that follows untrusted input through Python, JavaScript/TypeScript, Java and C/C++ code, with optional triage by a local LLM and SARIF output for CI pipelines.</p>
+<pre class="cli" aria-label="Example commands"><span class="cm"># scan, triage with a local model, and write SARIF + HTML</span>
+<span class="p">$ </span>cxsast scan src/ <span class="f">--llm-model</span> gemma4 <span class="f">--sarif</span> out.sarif <span class="f">--html</span> report.html
+<span class="cm"># deterministic CI gate</span>
+<span class="p">$ </span>cxsast scan src/ <span class="f">--no-triage --fail-on</span> high</pre>
+          <ul class="points">
+            <li><b>Cross-file taint tracking</b> with function summaries, guards and values stored on objects across methods.</li>
+            <li><b>Wide coverage:</b> SQLi, NoSQLi, XSS, SSRF, XXE, deserialization, path traversal, IDOR, prompt injection, secrets and weak crypto.</li>
+            <li><b>Safe LLM triage</b> through Ollama: advisory by default, never deletes findings, and logs every prompt and verdict for audit.</li>
+            <li><b>Benchmarked</b> against OWASP Juice Shop; the C/C++ parser handled 6,192 files and 2.4M lines without failure.</li>
+            <li><b>Custom rules</b> for sources, sinks and sanitizers, with inline ignores and accepted findings.</li>
+            <li><b>Framework-aware</b> for Flask, FastAPI, Django, Express, Spring MVC, JAX-RS, JDBC and more.</li>
+          </ul>
+          <p class="tech">Python, TypeScript compiler API, Java, SARIF, Ollama</p>
+        </article>
+
+        <ul class="minor">
+          <li>
+            <div>
+              <h3><a href="https://github.com/sayanghosh2711/Auto_ThreatModel" target="_blank" rel="noopener">Automated threat modeling platform ↗</a></h3>
+              <p>A team proof of concept that reads a system’s architecture diagram, scores the design, proposes an improved one, generates a STRIDE threat model from it, and runs a Checkmarx scan guided by those threats. It re-runs automatically when the diagram or code drifts from the approved baseline.</p>
+            </div>
+            <span class="tag">Python, Pydantic, STRIDE</span>
+          </li>
+          <li>
+            <div>
+              <h3><a href="https://github.com/sayanghosh2711/ai-engineer-roadmap" target="_blank" rel="noopener">AI engineer roadmap ↗</a></h3>
+              <p>My structured learning path into AI engineering, covering the skills I’m building alongside security work on LLM-based applications.</p>
+            </div>
+            <span class="tag">Learning</span>
+          </li>
+        </ul>
       </div>
     </div>
   </section>
@@ -335,6 +410,7 @@ footer{padding:28px 0 40px;color:var(--faint);font-size:.88rem}
       <div class="links">
         <a href="https://www.linkedin.com/in/sayan-ghosh-95520816a/" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://github.com/sayanghosh2711" target="_blank" rel="noopener">GitHub</a>
+        <a href="Sayan_Ghosh_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
         <span style="color:var(--faint)">Pune, Maharashtra, India</span>
       </div>
     </div>
@@ -399,7 +475,7 @@ footer{padding:28px 0 40px;color:var(--faint);font-size:.88rem}
   addEventListener('scroll',function(){top.classList.toggle('scrolled',scrollY>8)},{passive:true});
   var links=[].slice.call(top.querySelectorAll('nav a'));
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)links.forEach(function(l){l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id)})})},{rootMargin:'-40% 0px -55% 0px'});
-  ['about','work','stack','contact'].forEach(function(id){io.observe(document.getElementById(id))});
+  ['about','projects','work','stack','contact'].forEach(function(id){io.observe(document.getElementById(id))});
   document.getElementById('yr').textContent=new Date().getFullYear();
 })();
 </script>

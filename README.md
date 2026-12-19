@@ -8,7 +8,13 @@ I am passionate about Application Security, Product Security and DevSecOps<br>
 You can ask me about SAST, SCA, secure code review, threat modeling, OWASP Top 10 and security in CI/CD pipelines<br>
 Based in Pune, India, and happy to collaborate on AppSec and DevSecOps projects
 
+## 🛠️ Projects:
+- **[Taint-based SAST scanner](https://github.com/sayanghosh2711/Vulnerability-scanner)** – Follows untrusted input through Python, JS/TS, Java and C/C++ code, with optional local-LLM triage and SARIF output for CI.
+- **[Automated threat modeling platform](https://github.com/sayanghosh2711/Auto_ThreatModel)** – Team POC that reviews architecture diagrams, generates STRIDE threat models, and runs threat-guided Checkmarx scans when designs or code drift.
+- **[AI engineer roadmap](https://github.com/sayanghosh2711/ai-engineer-roadmap)** – My structured learning path into AI engineering.
+
 ## 🌐 Socials:
+[![Portfolio](https://img.shields.io/badge/Portfolio-%2313203A.svg?logo=googlechrome&logoColor=white)](https://sayanghosh2711.github.io/sayanghosh2711/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/sayan-ghosh-95520816a/)
 [![email](https://img.shields.io/badge/Email-D14836?logo=gmail&logoColor=white)](mailto:sayanghosh27111999@gmail.com)
 
